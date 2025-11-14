@@ -1,0 +1,14 @@
+a)
+1 addi sp, sp, -48 # prologue: make a 48-byte stack frame (sp = sp - 48)
+2 sd s0, 40(sp) # save caller’s frame pointer at [sp+40]
+3 addi s0, sp, 48 # set our frame pointer: s0 = sp + 48 (points to "top" of frame = old
+sp)
+4 mv a5, a0 # a5 = argc (copy arg to a temp)
+5 sd a1, -48(s0) # store argv (8B) at [s0-48] == [sp+0] (bottom of frame)
+6 sw a5, -36(s0) # store argc (4B) at [s0-36] == [sp+12]
+7 sw zero, -20(s0) # rc = 0; store 0 (4B) at [s0-20] == [sp+28]
+8 lw a5, -20(s0) # a5 = rc; load 4B from [s0-20] == [sp+28]
+9 mv a0, a5 # place return value in a0 (ABI: return in a0)
+10 ld s0, 40(sp) # epilogue: restore saved s0 from [sp+40]
+11 addi sp, sp, 48 # pop the 48-byte frame (sp = sp + 48)
+12 jr ra # return to caller
